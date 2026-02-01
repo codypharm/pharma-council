@@ -1,11 +1,13 @@
 from valyu import Valyu
 from agents import Agent, WebSearchTool, trace, Runner, gen_trace_id, function_tool
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 valyu = Valyu(api_key=os.getenv("VALYU_API_KEY"))
 
 
-@function_tool
 @function_tool
 def valyu_search(query: str, max_num_results: int = 5) -> str:
     """Search for drug info using Valyu.ai."""
