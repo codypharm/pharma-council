@@ -28,3 +28,9 @@ class AgentReport(BaseModel):
     agent_name: str
     status: str = Field(..., description="GREEN (Safe), YELLOW (Warning), RED (Danger)")
     findings: List[Finding]
+
+
+class FinalVerdict(BaseModel):
+    status: str = Field(..., description="GREEN (Dispense), YELLOW (Caution), RED (Do Not Dispense)")
+    summary: str = Field(..., description="Executive summary for the pharmacist.")
+    required_actions: List[str] = Field(..., description="Specific steps to resolve issues (e.g. 'Call Prescriber')")
